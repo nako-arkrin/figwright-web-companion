@@ -14,6 +14,10 @@ A local, paired Figma MCP companion for Codex and compatible MCP clients. An ind
 
 **Development preview:** the full local protocol test suite passed (3,584 tests) and the packaged Linux runtime smoke test passed. Native macOS/Windows GUI behavior, signing/notarization and real Figma browser distribution remain unverified. No Figma Community plugin has been published by this project. External URL image imports are deliberately refused in paired mode; supported local image paths and base64 remain available.
 
+## Download
+
+[1.0 development preview downloads](https://github.com/nako-arkrin/figwright-web-companion/releases/tag/v1.0.0-preview) include Windows x64, an unsigned macOS Apple Silicon candidate, and the standalone Figma development plugin. Verify the included SHA-256 checksums; see the release notes for limitations.
+
 ## Build locally
 
 Requires Node 24 LTS, pnpm and npm. Run from the repository root:
