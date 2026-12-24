@@ -1,0 +1,17 @@
+{
+  "name": "Figwright Web Companion (FigJam)",
+  "id": "figwright-web-figjam-prototype",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/index.html",
+  "editorType": [
+    "figjam"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "ws://127.0.0.1:3055"
+    ],
+    "reasoning": "Local companion bridge connects only to the user-approved local WebSocket relay on 127.0.0.1:3055. External image URLs are deliberately not enabled in this build."
+  }
+}
