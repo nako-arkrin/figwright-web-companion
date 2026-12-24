@@ -4,11 +4,18 @@
   "api": "1.0.0",
   "main": "dist/code.js",
   "ui": "dist/index.html",
-  "editorType": ["figma", "figjam", "dev"],
+  "editorType": [
+    "figma",
+    "dev"
+  ],
   "documentAccess": "dynamic-page",
   "networkAccess": {
-    "allowedDomains": ["ws://127.0.0.1:3055"],
+    "allowedDomains": [
+      "ws://127.0.0.1:3055"
+    ],
     "reasoning": "Local companion bridge connects only to the user-approved local WebSocket relay on 127.0.0.1:3055. External image URLs are deliberately not enabled in this build."
   },
-  "capabilities": ["inspect"]
+  "capabilities": [
+    "inspect"
+  ]
 }
