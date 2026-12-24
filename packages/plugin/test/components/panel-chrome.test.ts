@@ -15,6 +15,7 @@ import type { RelayClientState } from '../../ui/relay/state.js';
  * if a refactor dropped the `v-if`.
  */
 const contextRef = ref<PluginContextEvent | null>(null);
+const connectPaired = vi.fn(async (_token: string) => {});
 
 const state: RelayClientState = {
   status: 'connected',
@@ -38,6 +39,7 @@ vi.mock('../../ui/composables/useRelaySession.js', () => ({
     busy: ref(false),
     sessionId: ref('sess-1'),
     buildDiagnostics: (): string => '{}',
+    connectPaired,
   }),
 }));
 
@@ -131,3 +133,27 @@ describe('App window chrome', () => {
     expect(backgroundButton(wrapper).exists()).toBe(true);
   });
 });
+
+
+describe('sandbox-safe pairing', () => {
+  it('pairs using a plain button, not a form submission', async () => {
+    connectPaired.mockClear();
+    const wrapper = mount(App);
+    expect(wrapper.find('form').exists()).toBe(false);
+    const input = wrapper.get('#pairing-code');
+    await input.setValue('a'.repeat(64));
+    const button = wrapper.findAll('button').find(b => b.text() === 'Pair with local MCP');
+    expect(button?.attributes('type')).toBe('button');
+    await button?.trigger('click');
+    expect(connectPaired).toHaveBeenCalledWith('a'.repeat(64));
+  });
+  it('pairs through Enter without native form submission', async () => {
+    connectPaired.mockClear();
+    const wrapper = mount(App);
+    const input = wrapper.get('#pairing-code');
+    await input.setValue('b'.repeat(64));
+    await input.trigger('keydown.enter');
+    expect(connectPaired).toHaveBeenCalledWith('b'.repeat(64));
+  });
+});
+
