@@ -95,7 +95,8 @@ const embedded = computed(() => context.value !== null && isEmbeddedInPanel(cont
       >
         {{ state.versionNotice }}
       </p>
-      <form v-if="!pairingStarted" class="mt-2 flex flex-col gap-1" @submit.prevent="pair">
+      <!-- Sandboxed plugin iframes may disallow form submission entirely. Pair via a plain button. -->
+      <div v-if="!pairingStarted" class="mt-2 flex flex-col gap-1">
         <label for="pairing-code" class="text-meta">Companion pairing code (copy from tray)</label>
         <input
           id="pairing-code"
@@ -103,12 +104,13 @@ const embedded = computed(() => context.value !== null && isEmbeddedInPanel(cont
           type="password"
           autocomplete="off"
           spellcheck="false"
+          @keydown.enter.prevent="pair"
           class="rounded border border-line bg-surface p-1.5"
         />
-        <button type="submit" class="rounded border border-line bg-raised p-1.5">
+        <button type="button" class="rounded border border-line bg-raised p-1.5" @click="pair">
           Pair with local MCP
         </button>
-      </form>
+      </div>
       <p v-if="pairingError" class="text-meta text-danger">{{ pairingError }}</p>
       <p v-if="pairingStarted && state.status === 'connected'" class="mt-1 text-meta">Confirm the current file with list_files and use_file in Codex after connecting or reconnecting.</p>
       <PanelTabs v-model="tab" class="mt-2.5" />
