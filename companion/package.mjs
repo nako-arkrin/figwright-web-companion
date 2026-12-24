@@ -46,6 +46,7 @@ try {
       'import { parseSync } from "oxc-parser"; const r=parseSync("example.ts","const x: number = 1"); if(r.errors.length)process.exit(1)'],{cwd:runtime});
   const pdir = join(root,'packages','plugin');
   await cp(join(pdir,'manifest.json'),join(plugin,'manifest.json'));
+  await cp(join(pdir,'manifest.figjam.json'),join(plugin,'manifest.figjam.json'));
   await cp(join(pdir,'dist'),join(plugin,'dist'),{recursive:true});
   await cp(join(root,'LICENSE'),join(plugin,'LICENSE'));
   const results = await packager({
