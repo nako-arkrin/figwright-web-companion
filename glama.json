@@ -1,0 +1,9 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "nako-arkrin"
+  ],
+  "name": "figwright-web-companion",
+  "description": "Independent local paired Figwright desktop companion; source preview.",
+  "license": "MIT"
+}
